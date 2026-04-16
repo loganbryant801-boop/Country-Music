@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Song Suggester</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: linear-gradient(180deg, #f6f1df 0%, #efe5c7 100%);
+      color: #2b2418;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 30px 18px 50px;
+    }
+
+    .hero {
+      border: 4px solid #9a7500;
+      background-color: #f8f3e5;
+      padding: 26px;
+      text-align: center;
+      margin-bottom: 22px;
+      border-radius: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 3rem;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background-color: #f8f3e5;
+      border: 4px solid #9a7500;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 2rem;
+    }
+
+    .question {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #d8caa0;
+    }
+
+    .question:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .question p {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      padding: 10px 12px;
+      border: 2px solid #c9b26b;
+      border-radius: 10px;
+      background-color: #fffaf0;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    label:hover {
+      background-color: #f2e7c5;
+    }
+
+    input[type="radio"] {
+      margin-right: 8px;
+      accent-color: #8a6500;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-family: Georgia, serif;
+      cursor: pointer;
+    }
+
+    .primary {
+      background-color: #8a6500;
+      color: white;
+    }
+
+    .primary:hover {
+      background-color: #6f5200;
+    }
+
+    .secondary {
+      background-color: #ddd2b0;
+      color: #2b2418;
+    }
+
+    .secondary:hover {
+      background-color: #cfc29c;
+    }
+
+    .result-box {
+      min-height: 100%;
+    }
+
+    .intro-note {
+      background-color: #fffaf0;
+      border-left: 5px solid #9a7500;
+      padding: 14px;
+      border-radius: 8px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .playlist-title {
+      margin-top: 18px;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .songs {
+      padding-left: 22px;
+      line-height: 1.8;
+      font-size: 1.08rem;
+    }
+
+    .songs li {
+      margin-bottom: 8px;
+    }
+
+    .match-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      background-color: #e9ddb8;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 18px;
+      color: #5d5030;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 780px) {
+      .app-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Song Suggester</h1>
+      <p>
+        Answer a few quick questions and get a short playlist based on your mood,
+        favorite style, and the kind of energy you want today.
+      </p>
+      <a href="blank_page copy.html">This takes you back to my main page!</a>
+    </header>
+
+    <div class="app-grid">
+      <section class="card">
+        <h2>Your Music Match</h2>
+
+        <form id="songForm">
+          <div class="question">
+            <p>1. What kind of music do you usually like?</p>
+            <div class="options">
+              <label><input type="radio" name="genre" value="country" required> Country</label>
+              <label><input type="radio" name="genre" value="pop"> Pop</label>
+              <label><input type="radio" name="genre" value="chill"> Chill / Acoustic</label>
+              <label><input type="radio" name="genre" value="mixed"> A little bit of everything</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <p>2. How are you feeling today?</p>
+            <div class="options">
+              <label><input type="radio" name="mood" value="happy" required> Happy</label>
+              <label><input type="radio" name="mood" value="sad"> Sad</label>
+              <label><input type="radio" name="mood" value="relaxed"> Relaxed</label>
+              <label><input type="radio" name="mood" value="motivated"> Motivated</label>
+            </div>
+          </div>
+
+          <div class="question">
+            <p>3. What kind of songs do you want right now?</p>
+            <div class="options">
+              <label><input type="radio" name="energy" value="upbeat" required> Upbeat songs</label>
+              <label><input type="radio" name="energy" value="emotional"> Emotional songs</label>
+              <label><input type="radio" name="energy" value="calm"> Calm songs</label>
+              <label><input type="radio" name="energy" value="anthem"> Big sing-along songs</label>
+            </div>
+          </div>
+
+          <div class="question">
+    <p>4. Who is your favorite artist? (optional)</p>
+    <input type="text" id="favoriteArtist" placeholder="e.g. Luke Combs" style="width: 100%; padding: 8px;">
+</div>
+
+<div class="question">
+    <p>5. Any specific vibe you're looking for?</p>
+    <input type="text" id="vibe" placeholder="e.g. road trip, breakup, chill night" style="width: 100%; padding: 8px;">
+</div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Show My Songs</button>
+            <button type="reset" class="secondary" id="resetBtn">Start Over</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-box">
+        <h2>Suggested Songs</h2>
+        <div class="intro-note" id="resultText">
+          Pick your answers on the left, then click <strong>Show My Songs</strong> to get a playlist.
+        </div>
+        <div id="resultArea"></div>
+      </section>
+    </div>
+
+  </div>
+
+  <script>
+    const playlists = {
+      country_happy_upbeat: {
+        title: "Feel-Good Country Picks",
+        tag: "Country + Happy + Upbeat",
+        songs: [
+          "Luke Combs – When It Rains It Pours",
+          "Darius Rucker – Wagon Wheel",
+          "Lainey Wilson – Heart Like a Truck",
+          "Old Dominion – One Man Band",
+          "Morgan Wallen – Chasin' You"
+        ]
+      },
+      country_sad_emotional: {
+        title: "Heartfelt Country Picks",
+        tag: "Country + Sad + Emotional",
+        songs: [
+          "Chris Stapleton – Either Way",
+          "Kacey Musgraves – Rainbow",
+          "Carly Pearce – What He Didn't Do",
+          "Zach Bryan – Something in the Orange",
+          "Luke Combs – Even Though I'm Leaving"
+        ]
+      },
+      country_relaxed_calm: {
+        title: "Easygoing Country Picks",
+        tag: "Country + Relaxed + Calm",
+        songs: [
+          "Zach Bryan – Pink Skies",
+          "Chris Stapleton – Tennessee Whiskey",
+          "Kenny Chesney – Anything But Mine",
+          "Tyler Childers – Feathered Indians",
+          "Dolly Parton – Jolene"
+        ]
+      },
+      country_motivated_anthem: {
+        title: "Big Country Anthems",
+        tag: "Country + Motivated + Anthem",
+        songs: [
+          "Brooks & Dunn – Boot Scootin' Boogie",
+          "Garth Brooks – Friends in Low Places",
+          "Carrie Underwood – Blown Away",
+          "Luke Combs – Beer Never Broke My Heart",
+          "Jason Aldean – She's Country"
+        ]
+      },
+      pop_happy_upbeat: {
+        title: "Bright Pop Favorites",
+        tag: "Pop + Happy + Upbeat",
+        songs: [
+          "Taylor Swift – Shake It Off",
+          "Dua Lipa – Levitating",
+          "Harry Styles – As It Was",
+          "Olivia Rodrigo – bad idea right?",
+          "Miley Cyrus – Flowers"
+        ]
+      },
+      pop_sad_emotional: {
+        title: "Emotional Pop Picks",
+        tag: "Pop + Sad + Emotional",
+        songs: [
+          "Billie Eilish – Happier Than Ever",
+          "Adele – Easy On Me",
+          "Lewis Capaldi – Someone You Loved",
+          "Olivia Rodrigo – drivers license",
+          "Taylor Swift – cardigan"
+        ]
+      },
+      chill_relaxed_calm: {
+        title: "Chill Acoustic Set",
+        tag: "Chill + Relaxed + Calm",
+        songs: [
+          "Noah Kahan – Stick Season",
+          "Vance Joy – Riptide",
+          "Bon Iver – Holocene",
+          "Hozier – Cherry Wine",
+          "Jack Johnson – Better Together"
+        ]
+      },
+      mixed_motivated_upbeat: {
+        title: "Anything-Goes Energy Mix",
+        tag: "Mixed + Motivated + Upbeat",
+        songs: [
+          "Morgan Wallen – Last Night",
+          "Teddy Swims – Lose Control",
+          "Luke Combs – Fast Car",
+          "Benson Boone – Beautiful Things",
+          "Shaboozey – A Bar Song (Tipsy)"
+        ]
+      }
+    };
+
+    const fallbackPlaylists = {
+      country: {
+        title: "Popular Country Songs",
+        tag: "Based on your favorite genre",
+        songs: [
+          "Luke Combs – Beautiful Crazy",
+          "Morgan Wallen – Wasted On You",
+          "Chris Stapleton – White Horse",
+          "Lainey Wilson – Watermelon Moonshine",
+          "Zach Bryan – I Remember Everything"
+        ]
+      },
+      pop: {
+        title: "Popular Pop Songs",
+        tag: "Based on your favorite genre",
+        songs: [
+          "Taylor Swift – Cruel Summer",
+          "Dua Lipa – Dance The Night",
+          "Sabrina Carpenter – Espresso",
+          "Harry Styles – Late Night Talking",
+          "The Weeknd – Blinding Lights"
+        ]
+      },
+      chill: {
+        title: "Chill Song Suggestions",
+        tag: "Based on your favorite genre",
+        songs: [
+          "Noah Kahan – Northern Attitude",
+          "Hozier – Work Song",
+          "Phoebe Bridgers – Scott Street",
+          "Vance Joy – Georgia",
+          "Lizzy McAlpine – ceilings"
+        ]
+      },
+      mixed: {
+        title: "Mixed Playlist Picks",
+        tag: "Based on your favorite genre",
+        songs: [
+          "Shaboozey – A Bar Song (Tipsy)",
+          "Luke Combs – Fast Car",
+          "Taylor Swift – Anti-Hero",
+          "Zach Bryan – Pink Skies",
+          "Benson Boone – Beautiful Things"
+        ]
+      }
+    };
+
+    const form = document.getElementById('songForm');
+    const resultArea = document.getElementById('resultArea');
+    const resultText = document.getElementById('resultText');
+    const resetBtn = document.getElementById('resetBtn');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const genre = document.querySelector('input[name="genre"]:checked').value;
+      const mood = document.querySelector('input[name="mood"]:checked').value;
+      const energy = document.querySelector('input[name="energy"]:checked').value;
+
+      const key = `${genre}_${mood}_${energy}`;
+      const playlist = playlists[key] || fallbackPlaylists[genre];
+
+      resultText.innerHTML = `Based on your answers, here is a playlist that may fit your mood today.`;
+
+      resultArea.innerHTML = `
+        <h3 class="playlist-title">${playlist.title}</h3>
+        <span class="match-tag">${playlist.tag}</span>
+        <ol class="songs">
+          ${playlist.songs.map(song => `<li>${song}</li>`).join('')}
+        </ol>
+      `;
+    });
+
+    resetBtn.addEventListener('click', function () {
+      resultText.innerHTML = 'Pick your answers on the left, then click <strong>Show My Songs</strong> to get a playlist.';
+      resultArea.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
